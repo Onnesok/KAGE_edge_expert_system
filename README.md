@@ -133,22 +133,34 @@ Flash sketches under [`TheMochi/`](TheMochi/) / [`TheMochi/seedstudio/`](TheMoch
 ## Reproducibility notes for reviewers
 
 - **Default edge text model path:** local Ollama (see paper / `kage-api` settings for the deployed checkpoint family).
-- **Routing evaluation prompts and aggregate sensor summaries** used in the manuscript should be obtained from the public archive linked in the paper’s data-availability statement (GitHub tag + Zenodo DOI when minted).
+- **Routing evaluation prompts and aggregate sensor summaries** used in the manuscript should be obtained from the public archive linked in the paper’s data-availability statement (GitHub release v1.0.0 + [Zenodo DOI 10.5281/zenodo.21572163](https://doi.org/10.5281/zenodo.21572163)).
 - This branch demonstrates the **implemented system**; it is an engineering prototype, not a clinically validated medical device.
 
 ---
 
 ## Citation
 
-If you use this software, please cite the corresponding KAGE manuscript (Expert Systems with Applications submission). Add the DOI here once a preprint or Zenodo archive is available.
+If you use this software, please cite the corresponding KAGE manuscript (Expert Systems with Applications submission).
+
+**Software archive:** https://doi.org/10.5281/zenodo.21572163  
+**Source code:** https://github.com/Onnesok/KAGE_edge_expert_system (release v1.0.0)
 
 ```bibtex
 @article{hasan2026kage,
   title   = {KAGE: A Knowledge-Guided Edge Expert System for Governed Agentic Assistance in Elderlycare},
-  author  = {Hasan, Ratul and Onon, Tanvir Tahsin and Dasgupta, Ankan and Haque, Z.~Z. and Alam, M.~G.~R.},
+  author  = {Hasan, Ratul and Onon, Taznia Tabassum and Dasgupta, Aditya and Haque, Zyma Zareen and Alam, Md.~Golam Rabiul},
   journal = {Expert Systems with Applications},
   year    = {2026},
   note    = {Manuscript under review}
+}
+
+@software{hasan2026kage_software,
+  author    = {Hasan, Ratul and Onon, Taznia Tabassum and Dasgupta, Aditya and Haque, Zyma Zareen and Alam, Md.~Golam Rabiul},
+  title     = {{KAGE}: A Knowledge-Guided Edge Expert System for Governed Agentic Assistance in Elderlycare},
+  year      = {2026},
+  version   = {v1.0.0},
+  url       = {https://github.com/Onnesok/KAGE_edge_expert_system},
+  doi       = {10.5281/zenodo.21572163}
 }
 ```
 
@@ -158,6 +170,7 @@ Plain text:
 Hasan, R., Onon, T. T., Dasgupta, A., Haque, Z. Z., & Alam, M. G. R. (2026).
 KAGE: A Knowledge-Guided Edge Expert System for Governed Agentic Assistance in Elderlycare.
 Expert Systems with Applications. (Manuscript under review)
+Software archived at https://doi.org/10.5281/zenodo.21572163
 ```
 
 ---
@@ -166,4 +179,4 @@ Expert Systems with Applications. (Manuscript under review)
 
 This project is released under the [MIT License](LICENSE).
 
-For correspondence related to the academic submission, contact the corresponding author listed in the manuscript.
+For correspondence related to the academic submission, contact the corresponding author: **Ratul Hasan** (ratul.hasan@g.bracu.ac.bd).
