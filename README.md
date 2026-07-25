@@ -1,5 +1,7 @@
 # KAGE — Knowledge-Guided Edge Expert System
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Edge-resident expert system for **governed agentic assistance in home elderlycare**.  
 This repository is the **software companion** to the KAGE / ELSA prototype: a six-route governance policy, host permission gate over tools, embodied environmental sensing, edge durable personalization, and a local caregiver web dashboard.
 
@@ -27,7 +29,7 @@ This repository is the **software companion** to the KAGE / ELSA prototype: a si
 |---|---|
 | [`kage-api/`](kage-api/) | FastAPI backend: agent loop, routing, MCP tools, permissions, EGF grounding, sensors, memory, WebSocket gateway |
 | [`kage-web/`](kage-web/) | Next.js caregiver dashboard and landing UI |
-| [`TheMochi/`](TheMochi/) | ELSA / Mochi firmware (OLED, touch, sensor node sketches and docs) |
+| [`TheMochi/`](TheMochi/) | ELSA / Mochi firmware (OLED, touch, sensor node sketches; flash/setup notes under [`TheMochi/seedstudio/`](TheMochi/seedstudio/)) |
 | [`browser control/`](browser%20control/) | Browser MCP server used by the web-grounded route |
 | [`config.py`](config.py) | Shared configuration loader (secrets via environment variables — **do not commit `.env`**) |
 | [`requirements.txt`](requirements.txt) | Root Python dependency list (legacy / shared tooling) |
@@ -53,15 +55,6 @@ This repository is the **software companion** to the KAGE / ELSA prototype: a si
 | [`training/`](training/) | Separate vision / anomaly training and inference experiments (not required to run the caregiver dashboard) |
 | [`experiments/`](experiments/) | Small experiment scratch scripts |
 | [`web_hosting/`](web_hosting/) | Older hosting helper (superseded by `kage-web` for the main UI) |
-
-### Documentation present in this branch
-
-| Path | Description |
-|---|---|
-| [`STRUCTURE.md`](STRUCTURE.md) | Additional system structure notes |
-| [`WEBAPP.md`](WEBAPP.md) | Web application notes |
-| [`MOCHI_INTEGRATION.md`](MOCHI_INTEGRATION.md) | ELSA / Mochi integration notes |
-| [`WIFI_INTEGRATION.md`](WIFI_INTEGRATION.md) | Local network / Wi‑Fi integration notes |
 
 ---
 
@@ -132,7 +125,8 @@ Flash sketches under [`TheMochi/`](TheMochi/) / [`TheMochi/seedstudio/`](TheMoch
 | Collected telemetry / `*.jsonl` dumps | Runtime artifacts |
 | `browser_data/` | Local browser profiles |
 | Large model weight files (`*.pt`, etc.) | Size / license; pull separately if needed |
-| Nested `README.md` files | Keep a single root README for clarity |
+| Nested `README.md` files | Single root README for clarity |
+| Scratch / planning notes (`workplan*.md`) | Internal only |
 
 ---
 
@@ -146,16 +140,30 @@ Flash sketches under [`TheMochi/`](TheMochi/) / [`TheMochi/seedstudio/`](TheMoch
 
 ## Citation
 
-If you use this software, please cite the corresponding KAGE manuscript (Expert Systems with Applications submission). Update the citation block here once the preprint / DOI is available.
+If you use this software, please cite the corresponding KAGE manuscript (Expert Systems with Applications submission). Add the DOI here once a preprint or Zenodo archive is available.
+
+```bibtex
+@article{hasan2026kage,
+  title   = {KAGE: A Knowledge-Guided Edge Expert System for Governed Agentic Assistance in Elderlycare},
+  author  = {Hasan, Ratul and Onon, Tanvir Tahsin and Dasgupta, Ankan and Haque, Z.~Z. and Alam, M.~G.~R.},
+  journal = {Expert Systems with Applications},
+  year    = {2026},
+  note    = {Manuscript under review}
+}
+```
+
+Plain text:
 
 ```text
-Hasan, R., Onon, T. T., Dasgupta, A., Haque, Z. Z., & Alam, M. G. R.
+Hasan, R., Onon, T. T., Dasgupta, A., Haque, Z. Z., & Alam, M. G. R. (2026).
 KAGE: A Knowledge-Guided Edge Expert System for Governed Agentic Assistance in Elderlycare.
+Expert Systems with Applications. (Manuscript under review)
 ```
 
 ---
 
-## License / contact
+## License
 
-Use and redistribution terms follow the repository license file when present.  
-For correspondence related to the academic submission, use the corresponding author listed in the manuscript.
+This project is released under the [MIT License](LICENSE).
+
+For correspondence related to the academic submission, contact the corresponding author listed in the manuscript.
