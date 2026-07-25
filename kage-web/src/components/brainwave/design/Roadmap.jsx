@@ -1,0 +1,17 @@
+import { gradient } from "@/lib/brainwave/assets";
+
+export const Gradient = () => {
+  return (
+    <div className="pointer-events-none absolute -left-[30.375rem] top-[18.25rem] w-[56.625rem] opacity-25 mix-blend-multiply">
+      <div className="absolute left-1/2 top-1/2 h-[58.85rem] w-[58.85rem] -translate-x-3/4 -translate-y-1/2">
+        <img
+          className="pointer-events-none w-full select-none"
+          src={gradient}
+          width={942}
+          height={942}
+          alt=""
+        />
+      </div>
+    </div>
+  );
+};

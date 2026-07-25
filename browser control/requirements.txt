@@ -1,0 +1,6 @@
+Flask
+playwright
+requests
+beautifulsoup4
+python-dotenv
+google-generativeai

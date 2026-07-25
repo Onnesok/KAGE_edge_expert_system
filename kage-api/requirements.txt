@@ -1,0 +1,31 @@
+# KAGE Agentic API — web-first single-process gateway
+# Core web framework
+# FastAPI >=0.130 required for Starlette 1.x (Router dropped on_startup)
+fastapi>=0.130.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+python-multipart>=0.0.9
+python-dotenv>=1.0.1
+
+# LLM providers (provider-agnostic core)
+ollama>=0.3.0
+google-generativeai>=0.8.0
+openai>=1.40.0            # OpenRouter (OpenAI-compatible) + OpenAI
+
+# Model Context Protocol client (multi-server)
+mcp>=1.2.0
+
+# Skills manifest parsing
+PyYAML>=6.0.1
+
+# Web search + scraping (built-in tools)
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+ddgs>=6.0.0
+
+# Vision / camera (optional but recommended for KAGE)
+opencv-python>=4.9.0
+
+# Note: heavier/optional deps (ultralytics/torch for YOLO, botasaurus,
+# edge-tts/voice) come from the repo-root requirements.txt and are imported
+# lazily so the API still boots without them.

@@ -1,0 +1,128 @@
+# Temporal (LSTM) anomaly-detection configuration for elderly monitoring.
+#
+# Key idea vs. the old pipeline:
+#   - Each window is encoded as a SEQUENCE of per-bin feature vectors
+#     (shape: seq_len x feature_dim) instead of a single aggregated vector.
+#   - A recurrent model (BiLSTM) reads the sequence, so it can learn
+#     duration- and order-based patterns (motion freeze, prolonged bed
+#     occupancy, task abandonment) that an MLP on aggregated stats cannot.
+
+data:
+  # Scan the dataset once, from its real source layout. (data/raw was a
+  # broken partial copy that double-counted some clips, so it is not used.)
+  raw_dirs:
+    - "Thesis_dataset"
+  processed_dir: "data/processed"
+  annotations_file: "data/annotations/annotations_full.csv"
+  # Split by VIDEO (grouped) to avoid leaking windows from the same video
+  # into both train and test. This was a real flaw in the old pipeline.
+  test_split: 0.15
+  val_split: 0.15
+  stratified: true
+  # Cap windows per video so a 10-min normal clip (~295 windows) does not
+  # swamp a 1-min anomaly clip (~25 windows) in this video-level task.
+  # Evenly subsampled across the clip to preserve temporal coverage.
+  # 0 = keep all windows. (Normal videos are now split into ~1-min clips,
+  # so the pool is already balanced and capping is unnecessary.)
+  max_windows_per_video: 0
+
+# Feature extraction
+features:
+  window_size: 10      # seconds per window
+  stride: 2            # seconds between window starts (overlap)
+  fps: 30              # video frame rate
+  seq_len: 20          # number of temporal bins per window (LSTM timesteps)
+
+  # Feature groups (per bin)
+  temporal: true
+  spatial: true
+  kinematic: true
+  interaction: true
+  context: true
+
+  # Dense optical-flow motion inside person regions. Captures fine body
+  # motion the bbox/pose features miss: large flow for falls, near-zero
+  # flow for motion-freeze. Computed on a downscaled frame for speed.
+  optical_flow: true
+  flow_downscale_width: 320
+
+  # Spatial zones (image coords). One full-frame zone by default.
+  zones:
+    living_zone:
+      - [0, 0, 1920, 1080]
+
+  # Interaction threshold (pixels) for "engaged with object"
+  engagement_threshold: 100
+
+  # Open-vocabulary object detection (second model pass).
+  # The pose model only sees persons; this detects the household items
+  # involved in the abandonment scenarios so the model gets an
+  # "object present but unattended" signal. Uses YOLOE (open-vocab).
+  # Two modes:
+  #   prompt_free: true  -> detect EVERY object in the room from YOLOE's
+  #                         built-in ~4.5k-class vocabulary (no list needed).
+  #   prompt_free: false -> only detect the named `classes` below.
+  object_detection:
+    enabled: true
+    prompt_free: true                       # detect all objects in the room
+    model_prompt_free: "yoloe-11s-seg-pf.pt" # prompt-free weights
+    model: "yoloe-11s-seg.pt"               # used only when prompt_free: false
+    confidence: 0.10            # low: household items are hard, allow recall
+    detect_every_n_frames: 5    # run detector every Nth frame, reuse boxes
+                                # between (objects barely move) -> ~Nx faster
+    classes:                    # only used when prompt_free: false
+      - book
+      - notebook
+      - mop
+      - broom
+      - bucket
+      - towel
+      - rag
+      - bag
+      - pillow
+
+# Model: recurrent sequence classifier
+model:
+  type: "lstm"
+  input_dim: null       # auto-computed from feature_dim
+  hidden_dim: 64        # smaller capacity -> less overfitting on ~290 clips
+  num_layers: 1
+  bidirectional: true
+  dropout: 0.5
+  num_classes: 2        # 0 = normal, 1 = anomaly
+  pooling: "attention"  # "attention" | "last" | "mean"
+
+# Training
+training:
+  batch_size: 64
+  epochs: 100
+  learning_rate: 0.0006
+  weight_decay: 0.0001  # stronger L2 to close the train/val gap
+  optimizer: "adamw"
+  loss: "cross_entropy"
+  class_weights: "auto" # balance normal/anomaly
+  grad_clip_norm: 5.0
+  early_stopping_patience: 15
+  monitor: "f1"         # early-stop / best-model metric on val
+  num_workers: 0
+  pin_memory: true
+
+# Validation / thresholding
+validation:
+  optimize_threshold: true   # tune the decision threshold on the val split
+  # 'f1'                -> recall-leaning (catches more anomalies).
+  # 'balanced_accuracy' -> balances anomaly recall vs normal recall,
+  #                        reducing false alarms on the normal class.
+  threshold_metric: "balanced_accuracy"
+
+# Checkpoints & logs
+checkpoint:
+  save_dir: "experiments/checkpoints_temporal"
+  keep_best: true
+logging:
+  log_dir: "experiments/logs_temporal"
+  plots_dir: "experiments/plots_temporal"
+  print_freq: 20
+
+device: "cuda"   # falls back to cpu automatically
+seed: 42

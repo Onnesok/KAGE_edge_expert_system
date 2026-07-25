@@ -1,0 +1,170 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# -----------------------------------------------------------------------------
+# Runtime / collected data (do not publish)
+# -----------------------------------------------------------------------------
+data/
+camera/
+videos/
+collected/
+collected_data/
+**/collected*/
+**/sensor_logs/
+**/captures/
+
+# Collected / runtime JSON & telemetry dumps
+# (package.json, tsconfig.json, and other app configs stay tracked)
+*.jsonl
+*_capture.json
+*_capture*.json
+*telemetry*.json
+*sensor*log*.json
+egf_live.json
+egf_live.jsonl
+
+# Browser local state
+browser_data/
+chrome_data/
+browser_user_data/
+
+# API runtime dumps
+kage-api/error_logs/
+kage-api/output/
+kage-api/**/__pycache__/
+
+# Cache
+.cache/
+*.cache
+
+# Logs
+*.log
+logs/
+debug-*.log
+
+# Images (allow thesis experiment plots, block everything else)
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.png
+!training/experiments/**/*.png
+
+# -----------------------------------------------------------------------------
+# Manuscript, private scratch, local tooling (do not publish)
+# -----------------------------------------------------------------------------
+research paper/
+Dubai/
+brainwave-ref/
+.playwright-mcp/
+.cursor/
+.agents/
+web_hosting/
+workplan.md
+workplan_tables.md
+
+# Nested README files (omit); keep the repository-root README.md for GitHub
+**/README.md
+**/README.*
+!/README.md
+
+# Temporary / empty scratch
+temp/
+tmp/
+*.tmp
+*.temp
+TheMochi/backup.txt
+TheMochi/not used/
+
+# Model files (too large for git)
+models/*.pt
+models/*.bin
+models/*.safetensors
+models/*.pth
+*.pt
+*.bin
+*.safetensors
+*.pth
+
+# Large generated/auxiliary training artifact
+training/mobileclip_blt.ts
+
+# API keys and secrets
+.env
+.env.local
+.env.production
+secrets.json
+config.json
+
+# Test outputs
+test_outputs/
+test_results/
+debug_*.png
+debug_*.jpg
+
+# Documentation builds
+docs/_build/
+site/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Dataset (heavy: videos + extracted feature caches) — do NOT upload.
+training/Thesis_dataset/
+training/_normal_originals/
+*.mp4
+*.pkl

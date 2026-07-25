@@ -1,0 +1,262 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-code: "Source Code Pro", monospace;
+  --font-grotesk: "Space Grotesk", sans-serif;
+  /* ChatGPT-like light surfaces */
+  --kage-bg: #ffffff;
+  --kage-bg-sidebar: #f7f7f8;
+  --kage-bg-muted: #f4f4f5;
+  --kage-bg-raised: #ffffff;
+  --kage-border: #e5e5e5;
+  --kage-border-strong: #d4d4d8;
+  --kage-text: #0f172a;
+  --kage-text-secondary: #3f3f46;
+  --kage-text-muted: #71717a;
+  --kage-accent: #10a37f;
+  color-scheme: light;
+}
+
+html.dark {
+  /* Landing / Brainwave dark — keep purple-navy card surfaces */
+  --kage-bg: #0e0c15;
+  --kage-bg-sidebar: #15131d;
+  --kage-bg-muted: #252134;
+  --kage-bg-raised: #15131d;
+  --kage-border: #252134;
+  --kage-border-strong: #3f3a52;
+  --kage-text: #ffffff;
+  --kage-text-secondary: #cac6dd;
+  --kage-text-muted: #ada8c3;
+  --kage-accent: #19c37d;
+  color-scheme: dark;
+}
+
+/* Caregiver console only — neutral charcoal (does not affect landing) */
+html.dark .kage-console {
+  --kage-bg: #1a1a1a;
+  --kage-bg-sidebar: #111111;
+  --kage-bg-muted: #2a2a2a;
+  --kage-bg-raised: #303030;
+  --kage-border: #4a4a4a;
+  --kage-border-strong: #636363;
+  --kage-text: #f4f4f5;
+  --kage-text-secondary: #d4d4d8;
+  --kage-text-muted: #b0b0b8;
+  --kage-accent: #19c37d;
+  color: var(--kage-text);
+  background: var(--kage-bg);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  html {
+    background: var(--kage-bg);
+    @apply overflow-x-hidden;
+  }
+  body {
+    background: var(--kage-bg);
+    color: var(--kage-text);
+    @apply font-sans text-base overflow-x-hidden antialiased;
+  }
+}
+
+@layer components {
+  .light-card {
+    @apply rounded-[1.5rem] shadow-[0_8px_30px_rgba(15,23,42,0.06)] dark:shadow-none;
+    background: var(--kage-bg-raised);
+    border: 1px solid var(--kage-border);
+  }
+  .light-card-hover {
+    @apply light-card transition-shadow hover:shadow-[0_12px_40px_rgba(15,23,42,0.1)] dark:hover:shadow-[0_12px_40px_rgba(0,0,0,0.35)];
+  }
+  .surface {
+    background: var(--kage-bg);
+  }
+  .surface-raised {
+    background: var(--kage-bg-raised);
+  }
+  .surface-muted {
+    background: var(--kage-bg-muted);
+  }
+  .surface-soft {
+    background: var(--kage-bg-sidebar);
+  }
+  .surface-sidebar {
+    background: var(--kage-bg-sidebar);
+  }
+  .border-default {
+    border-color: var(--kage-border);
+  }
+  .border-strong {
+    border-color: var(--kage-border-strong);
+  }
+  .text-primary {
+    color: var(--kage-text);
+  }
+  .text-secondary {
+    color: var(--kage-text-secondary);
+  }
+  .text-muted {
+    color: var(--kage-text-muted);
+  }
+  .kage-accent {
+    color: var(--kage-accent);
+  }
+  .msg-actions {
+    @apply flex flex-wrap items-center gap-0.5 opacity-0 transition-opacity;
+  }
+  .group:hover .msg-actions,
+  .msg-actions:focus-within {
+    @apply opacity-100;
+  }
+  .msg-action-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-black/5 hover:text-primary dark:hover:bg-white/10;
+  }
+  /* Console controls — shared light/dark, no Brainwave n-* purple */
+  .kage-chip {
+    border: 1px solid var(--kage-border);
+    color: var(--kage-text-muted);
+    background: transparent;
+  }
+  .kage-chip:hover {
+    color: var(--kage-text);
+    background: var(--kage-bg-muted);
+  }
+  .kage-chip-active {
+    background: var(--kage-accent);
+    color: #ffffff;
+    border: 1px solid transparent;
+  }
+  .kage-tab-active {
+    background: var(--kage-accent);
+    color: #ffffff;
+  }
+  .kage-field {
+    background: var(--kage-bg);
+    border: 1px solid var(--kage-border-strong);
+    color: var(--kage-text);
+  }
+  .kage-field::placeholder {
+    color: var(--kage-text-muted);
+    opacity: 0.85;
+  }
+  .kage-composer {
+    background: var(--kage-bg-raised);
+    border: 1px solid var(--kage-border-strong);
+  }
+  html:not(.dark) .kage-composer {
+    background: #ffffff;
+    border-color: #94a3b8;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  }
+  .kage-btn-solid {
+    background: var(--kage-accent);
+    color: #ffffff;
+  }
+  .kage-btn-solid:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+  .kage-tile {
+    background: var(--kage-bg);
+    border: 1px solid var(--kage-border-strong);
+  }
+  html:not(.dark) .kage-tile {
+    background: #ffffff;
+    border-color: #e2e8f0;
+  }
+  .kage-tile:hover {
+    border-color: var(--kage-text-muted);
+  }
+}
+
+/* Typewriter — plain headline color, no purple AI gradient */
+#hero .hero-typewriter,
+#hero .hero-typewriter-cursor,
+#hero .Typewriter__wrapper,
+#hero .Typewriter__cursor {
+  color: #0e0c15 !important;
+  background: none !important;
+  -webkit-text-fill-color: #0e0c15 !important;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+html.dark #hero .hero-typewriter,
+html.dark #hero .hero-typewriter-cursor,
+html.dark #hero .Typewriter__wrapper,
+html.dark #hero .Typewriter__cursor {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Typewriter text in dark mode (all sections) */
+html.dark .Typewriter__wrapper,
+html.dark .Typewriter__cursor {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.chat-scroll::-webkit-scrollbar { width: 8px; }
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--kage-border-strong);
+  border-radius: 999px;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--kage-text-muted);
+}
+
+.rotate-45 { @apply rotate-[45deg]; }
+.rotate-90 { @apply rotate-[90deg]; }
+.rotate-135 { @apply rotate-[135deg]; }
+.rotate-180 { @apply rotate-[180deg]; }
+.rotate-225 { @apply rotate-[225deg]; }
+.rotate-270 { @apply rotate-[270deg]; }
+.rotate-315 { @apply rotate-[315deg]; }
+.rotate-360 { @apply rotate-[360deg]; }
+.-rotate-45 { @apply rotate-[-45deg]; }
+.-rotate-90 { @apply rotate-[-90deg]; }
+.-rotate-135 { @apply rotate-[-135deg]; }
+.-rotate-180 { @apply rotate-[-180deg]; }
+.-rotate-225 { @apply rotate-[-225deg]; }
+.-rotate-270 { @apply rotate-[-270deg]; }
+.-rotate-315 { @apply rotate-[-315deg]; }
+.-rotate-360 { @apply rotate-[-360deg]; }
+
+@layer utilities {
+  .bw-icon {
+    filter: brightness(0);
+    opacity: 0.72;
+  }
+  html.dark .bw-icon {
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
+  }
+  html.dark .bw-icon-on-dark {
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 767px) {
+  .h1 {
+    font-size: 2rem !important;
+    line-height: 1.25 !important;
+  }
+  .h2 {
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+  }
+}
